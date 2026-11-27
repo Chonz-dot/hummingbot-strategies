@@ -1,214 +1,47 @@
-# 🤖 Advanced Hummingbot Trading Strategies
+# hummingbot-strategies
 
-A comprehensive collection of professional algorithmic trading strategies built for the Hummingbot framework. These strategies are designed for cryptocurrency markets and implement various quantitative trading approaches including arbitrage, market making, grid trading, and statistical arbitrage.
-
-## 🎯 Strategy Overview
-
-| Strategy | Type | Description | Risk Level |
-|----------|------|-------------|------------|
-| `arbitrage_scout.py` | Meta Strategy | Cross-exchange arbitrage opportunity scanner | Low |
-| `moving_average.py` | Trend Following | MA-based trend following with dynamic position sizing | Medium |
-| `martingale.py` | Grid Trading | Anti-martingale grid strategy with risk management | High |
-| `mm.py` | Market Making | Advanced market making with inventory management | Medium |
-| `funds_rate_arb.py` | Arbitrage | Funding rate arbitrage between spot and perpetual | Low |
-| `imbalance.py` | Statistical | Order book imbalance-based trading | Medium |
-| `rebalance_perpetual.py` | Portfolio | Portfolio rebalancing for perpetual contracts | Medium |
-| `pmm_mining.py` | Market Making | Pure market making optimized for liquidity mining | Low |
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- [Hummingbot](https://hummingbot.io/) installed and configured
-- Python 3.7+ environment
-- API keys for supported exchanges
-- Basic understanding of algorithmic trading concepts
-
-### Installation
-
-1. Clone this repository:
-```bash
-git clone https://github.com/your-username/hummingbot-strategies.git
-cd hummingbot-strategies
-```
-
-2. Copy strategies to your Hummingbot scripts directory:
-```bash
-cp *.py /path/to/hummingbot/scripts/
-```
-
-3. Start Hummingbot and load a strategy:
-```bash
-# In Hummingbot CLI
-create --script-config arbitrage_scout.py
-```
-
-## 📊 Featured Strategies
-
-### 🔍 Arbitrage Scout
-**Purpose:** Continuously scans multiple exchanges for arbitrage opportunities
-
-**Key Features:**
-- Real-time price monitoring across exchanges
-- Configurable minimum profit thresholds
-- Automated alert system for opportunities
-- Support for 50+ trading pairs simultaneously
-
-**Configuration:**
-```python
-arbitrage_markets = ["binance", "kucoin"]
-min_profitability = Decimal('0.008')  # 0.8% minimum profit
-```
-
-### 📈 Moving Average Strategy
-**Purpose:** Trend-following strategy based on moving average crossovers
-
-**Key Features:**
-- Multiple MA period configurations
-- Dynamic position sizing based on volatility
-- Stop-loss and take-profit management
-- Market regime detection
-
-### 🎯 Market Making
-**Purpose:** Provides liquidity while capturing bid-ask spreads
-
-**Key Features:**
-- Dynamic spread adjustment based on volatility
-- Inventory risk management
-- Multi-level order placement
-- PnL optimization algorithms
-
-### ⚖️ Funding Rate Arbitrage
-**Purpose:** Captures funding rate differentials between spot and perpetual markets
-
-**Key Features:**
-- Automated funding rate monitoring
-- Risk-neutral position management
-- Cross-exchange execution
-- Performance analytics
-
-## 🛠️ Advanced Configuration
-
-### Risk Management Parameters
-
-All strategies include configurable risk management:
-
-```python
-# Example configuration
-max_position_size = Decimal('1000')     # Maximum position in base currency
-stop_loss_pct = Decimal('0.02')         # 2% stop loss
-take_profit_pct = Decimal('0.05')       # 5% take profit
-max_drawdown = Decimal('0.10')          # 10% maximum drawdown
-```
-
-### Performance Monitoring
-
-Built-in performance tracking includes:
-- Real-time PnL calculation
-- Sharpe ratio monitoring
-- Win rate statistics
-- Maximum drawdown tracking
-
-## 📋 Strategy Details
-
-### Arbitrage Scout
-- **File:** `arbitrage_scout.py`
-- **Markets:** Multi-exchange support
-- **Timeframe:** Real-time scanning
-- **Capital Requirement:** Low (scanning only)
-
-### Grid Trading (Martingale)
-- **File:** `martingale.py`
-- **Type:** Mean reversion
-- **Risk:** High (pyramiding positions)
-- **Best For:** Sideways markets
-
-### Statistical Arbitrage
-- **File:** `imbalance.py`
-- **Type:** Market microstructure
-- **Signal:** Order book imbalance
-- **Execution:** Market orders
-
-## 🔧 Development & Customization
-
-### Adding New Strategies
-
-1. Inherit from `ScriptStrategyBase`:
-```python
-from hummingbot.strategy.script_strategy_base import ScriptStrategyBase
-
-class MyStrategy(ScriptStrategyBase):
-    def on_tick(self):
-        # Your strategy logic here
-        pass
-```
-
-2. Implement required methods:
-   - `on_tick()`: Main strategy logic
-   - `format_status()`: Status display
-   - `on_stop()`: Cleanup logic
-
-### Testing Strategies
-
-Use paper trading mode for strategy testing:
-```bash
-# Enable paper trading in config
-paper_trade_enabled: true
-```
-
-## 📊 Performance Metrics
-
-### Backtesting Results (Sample)
-
-| Strategy | Sharpe Ratio | Max Drawdown | Win Rate | Annual Return |
-|----------|--------------|--------------|----------|---------------|
-| Arbitrage Scout | 2.1 | -3.2% | 78% | 15.4% |
-| Moving Average | 1.8 | -8.1% | 65% | 22.1% |
-| Market Making | 2.5 | -2.8% | 82% | 18.7% |
-
-*Results based on historical backtesting. Past performance does not guarantee future results.*
-
-## ⚠️ Risk Disclaimer
-
-- **High Risk:** Algorithmic trading involves substantial risk of loss
-- **Paper Trading:** Always test strategies in paper trading mode first
-- **Capital Management:** Never risk more than you can afford to lose
-- **Market Conditions:** Strategies may perform differently in various market conditions
-- **API Limits:** Respect exchange rate limits and trading rules
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these guidelines:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/new-strategy`)
-3. Add comprehensive tests
-4. Update documentation
-5. Submit a pull request
-
-### Code Style
-- Follow PEP 8 style guidelines
-- Include docstrings for all functions
-- Add type hints where applicable
-- Maintain backward compatibility
-
-## 📚 Resources
-
-- [Hummingbot Documentation](https://docs.hummingbot.io/)
-- [Hummingbot Academy](https://hummingbot.io/academy/)
-- [Discord Community](https://discord.hummingbot.io/)
-- [Strategy Development Guide](https://docs.hummingbot.io/developers/strategies/)
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Hummingbot Foundation for the excellent framework
-- Cryptocurrency trading community for insights and feedback
-- Contributors who helped improve these strategies
+Classic crypto trading strategies implemented as [Hummingbot](https://hummingbot.org/) scripts, each with design notes in Chinese at the top of the file. Written while learning Hummingbot's scripting framework. **Educational only: not backtested, not maintained, and not investment advice.**
 
 ---
 
-**Disclaimer:** These strategies are for educational purposes. Always conduct thorough testing and risk assessment before deploying with real funds.
+## 这是什么
+
+用 Hummingbot 脚本实现的一组经典加密策略，外加一个独立的选币脚本。每个文件开头都有一段中文设计笔记，写了策略目标、假设、参数和流程。先读笔记，比直接读代码更快理解策略思路。
+
+这些脚本是学习 Hummingbot 时写的，没有做过系统回测，也不再维护。Hummingbot 的 API 后来有过变化，部分脚本可能要调整后才能在新版本上运行。
+
+## 策略列表
+
+| 文件 | 类型 | 说明 |
+|---|---|---|
+| `arbitrage_scout.py` | 监控 | 扫描两个交易所的全部交易对，价差超过阈值时推送提醒；不下单 |
+| `funds_rate_arb.py` | 套利 | 现货与永续合约之间的资金费率套利 |
+| `mm.py` | 选币（独立脚本） | 用 eff60、trc50 两个指标从币安合约里筛选适合做市的品种；不依赖 Hummingbot |
+| `imbalance.py` | 做市 | 按一定深度的成交量计算调整后的中间价，围绕它挂单 |
+| `pmm_mining.py` | 做市 | 流动性挖矿用的纯做市：价格上下限、成交后延迟补单、按盘口档位定价和定量、亏损止损开关 |
+| `my_as_spot_v1.py` | 做市 | Avellaneda-Stoikov 现货做市：按库存风险和成交强度动态调整报价 |
+| `bot_battle_1.py` | 做市（合约） | 永续合约做市，带 RSI / NATR 过滤和止盈 |
+| `bot_battle_2.py` | 网格（合约） | 永续合约多空双向分批加仓、分批止盈 |
+| `leeks_reaper.py` | 高频 | "韭菜收割机"策略的 Hummingbot 移植：盯盘口和成交量的短时爆发 |
+| `martingale.py` | 马丁格尔 | 开仓后上下挂止盈单和补仓单，亏到止损金额就平仓，开始下一轮 |
+| `moving_average.py` | 趋势 | 快、中、慢三条均线判断趋势方向 |
+| `rebalance_perpetual.py` | 再平衡 | 多币种、合约版的平衡策略，按持仓价值再平衡 |
+| `roll_out.py` | 滚仓 | 盈利加仓的滚仓策略；胜率低、赔率高，笔记里写了适用场景 |
+| `controllers/generic/liquidations_sniper.py` | 接针（V2 Controller） | 监控币安爆仓清算，累计金额超过阈值时开仓接针，用 DCA 分批建仓 |
+
+马丁格尔、滚仓和高杠杆合约策略风险很高，放在这里只是为了理解策略结构。
+
+## 使用
+
+1. 安装 Hummingbot，参考[官方文档](https://hummingbot.org/installation/)。
+2. 把脚本复制到 Hummingbot 的 `scripts/` 目录。
+3. 先改文件里的交易所、交易对和金额参数。很多脚本默认使用 `*_paper_trade`（模拟盘）连接器，建议先在模拟盘上跑。
+4. 在 Hummingbot 中执行 `start --script <文件名>.py`。
+
+`liquidations_sniper.py` 是 V2 Controller，要放进 `controllers/generic/`，再通过 Hummingbot 的 controller 加载脚本和配置文件运行。`mm.py` 是独立的 Python 脚本，直接用 `python mm.py` 运行。
+
+## 致谢
+
+- 部分策略思路和设计笔记改编自社区公开文章，原出处未能一一核实。如果你是原作者，欢迎提 Issue，我会补上署名。
+- `leeks_reaper.py` 移植自 [richox/okcoin-leeks-reaper](https://github.com/richox/okcoin-leeks-reaper)。
+- 部分代码参考了 Hummingbot 官方示例脚本和策略（Apache-2.0）。
